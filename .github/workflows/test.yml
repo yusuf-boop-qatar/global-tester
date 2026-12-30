@@ -38,6 +38,7 @@ jobs:
         run: |
           python ip_checker.py
           python ip_history.py
+          python ip_summary.py
           python tester.py
 
       - name: Upload test report
