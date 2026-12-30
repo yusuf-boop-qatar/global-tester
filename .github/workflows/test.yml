@@ -28,10 +28,13 @@ jobs:
           python -m playwright install --with-deps chromium
 
      
+      
       - name: Run IP and website tests
         run: |
           python ip_checker.py
+          python ip_history.py
           python tester.py
+
 
 
       - name: Upload test report
