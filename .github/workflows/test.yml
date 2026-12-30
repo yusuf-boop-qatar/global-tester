@@ -34,11 +34,10 @@ jobs:
           python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-            - name: Run IP and website tests
+      - name: Run IP and website tests
         run: |
           python ip_checker.py
           python ip_history.py
-          python ip_summary.py
           python tester.py
 
       - name: Upload test report
