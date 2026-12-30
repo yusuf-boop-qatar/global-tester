@@ -27,9 +27,12 @@ jobs:
           python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run website test
+     
+      - name: Run IP and website tests
         run: |
+          python ip_checker.py
           python tester.py
+
 
       - name: Upload test report
         if: always()
