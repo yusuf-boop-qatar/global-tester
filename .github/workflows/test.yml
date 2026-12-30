@@ -40,6 +40,7 @@ jobs:
           python ip_history.py
           python ip_summary.py
           python tester.py
+          python monitor.py
 
       - name: Upload test report
         if: always()
