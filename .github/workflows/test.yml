@@ -1,5 +1,4 @@
 
-
 name: Global Website Tester
 
 on:
@@ -16,6 +15,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Restore IP history
+        uses: actions/cache@v4
+        with:
+          path: reports/ip_history.csv
+          key: ip-history-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ip-history-${{ runner.os }}-
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -27,15 +34,11 @@ jobs:
           python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-     
-      
       - name: Run IP and website tests
         run: |
           python ip_checker.py
           python ip_history.py
           python tester.py
-
-
 
       - name: Upload test report
         if: always()
